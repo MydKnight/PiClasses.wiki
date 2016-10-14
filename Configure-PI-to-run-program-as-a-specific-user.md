@@ -1,31 +1,32 @@
-We need this to allow the HID to be avaialable for RFID readers. This is different than rc.local which runs programs before the keyboard system becomes available, and can cause problems with reading input. To get around this, we log in as a specific user and then run the program AFTER that user logs in. Reference is here:
+We need this to allow the HID to be avaialable for RFID readers. This is different than rc.local which runs programs before the keyboard system becomes available, and can cause problems with reading input. To get around this, we log in as a specific user and then run the program AFTER that user logs in.
 
-https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=7192
+#Create the user to run the program
+First, create a new user to be the one that "runs" the app
 
-Steps are:
+    sudo adduser magiccastle
 
-1 make sure your script runs [this is always useful  ;) ]
+#SUDOERS
+The default pi user on Raspbian is a sudoer. This gives the ability to run commands as root when preceded by sudo, and to switch to the root user with sudo su.
 
-2 edit /etc/inittab with your favourite root mode editor [I use sudo vi /etc/inittab YMMV]
+To add a new user to sudoers, type sudo visudo (from a sudoer user) and find the line root    ALL=(ALL:ALL) ALL, under the commented header # User privilege specification. Copy this line and switch from root to the username. To allow passwordless root access, change to NOPASSWD: ALL. The example below gives the user bob passwordless sudo access:
 
-2.1 find the line 
-    1:2345:respawn:/sbin/getty 115200 tty1
+    # User privilege specification
+    root  ALL=(ALL:ALL) ALL
+    bob   ALL = NOPASSWD: ALL
 
-and replace it with 
-    1:2345:respawn:/bin/login -f USERNAME tty1 </dev/tty1 >/dev/tty1 2>&1
+Save and exit to apply the changes. Be careful, as it's possible to remove your own sudo rights by accident.
 
-where USERNAME is the name of your login user
+#Set that user to auto login
+    sudo mkdir -pv /etc/systemd/system/getty@tty1.service.d
+    sudo nano /etc/systemd/system/getty@tty1.service.d/autologin.conf
 
-...what this does is an autologin on tty1 [the 1st terminal]
+Edit the file autologin as follows:
 
-then edit .bashrc on that user
-and right at the end put something like :-
+    [Service]
+    ExecStart=
+    ExecStart=-/sbin/agetty --autologin magiccastle --noclear %I 38400 linux
 
-    if [ $(tty) == /dev/tty1 ]; then
-       ./script
-    fi
+#Run the Python Program
+    sudo nano ~/.profile
 
-where script is the script you want to run.
-
-so what happens is when the RPi is booted the 1st terminal will run your script - other terminals will want a login and if you login with your normal user will not auto run your script
-if your script exits then you will be left at a command prompt, if you exit it will run again
+    sudo python /home/pi/Python/<script>.py
