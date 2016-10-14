@@ -28,3 +28,5 @@ This allows us to have background processes for things like heartbeat logging ru
     sudo systemctl daemon-reload
     sudo systemctl enable hello.service
     sudo systemctl start hello.service
+
+Reference: http://www.diegoacuna.me/how-to-run-a-script-as-a-service-in-raspberry-pi-raspbian-jessie/
