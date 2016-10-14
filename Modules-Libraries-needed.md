@@ -18,3 +18,5 @@ Then get the dependencies:
     sudo apt-get install lame
 
 # Other Modules needed
+USB Auto Mount
+    sudo apt-get install usbmount
