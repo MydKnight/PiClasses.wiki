@@ -3,10 +3,12 @@ This allows us to have background processes for things like heartbeat logging ru
 1 Create a python script you want to daemonize
 
 2 Create  your daemon
+
     cd /lib/systemd/system/
     sudo nano <name>.service
 
 3 Define the service
+
     [Unit]
     Description=Hello World
     After=multi-user.target
@@ -20,6 +22,7 @@ This allows us to have background processes for things like heartbeat logging ru
     WantedBy=multi-user.target
 
 4 Add it to the services and activate it
+
     sudo chmod 644 /lib/systemd/system/<name>.service
     chmod +x /home/pi/<script name>.py 
     sudo systemctl daemon-reload
