@@ -4,14 +4,12 @@ https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=7192
 
 Steps are:
 
-1) make sure your script runs [this is always useful  ;) ]
-2) edit /etc/inittab with your favourite root mode editor [I use sudo vi /etc/inittab YMMV]
-2a) find the line 
-CODE: SELECT ALL
+1 make sure your script runs [this is always useful  ;) ]
+2 edit /etc/inittab with your favourite root mode editor [I use sudo vi /etc/inittab YMMV]
+2.1 find the line 
     1:2345:respawn:/sbin/getty 115200 tty1
 
 and replace it with 
-
     1:2345:respawn:/bin/login -f USERNAME tty1 </dev/tty1 >/dev/tty1 2>&1
 
 where USERNAME is the name of your login user
