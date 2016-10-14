@@ -10,6 +10,7 @@ Then get the dependencies:
     apt-get install libevent-2.0-5 libavformat56 libpng12-0 libfreetype6 libavresample2
 
 # MySQL for Python
+    sudo apt-get install python-mysqldb
 
 # MP3 Player
 
