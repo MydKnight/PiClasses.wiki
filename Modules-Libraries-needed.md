@@ -6,6 +6,7 @@ After that, download the tarball for info-beamer. Often easiest done in xwin so 
 After installing the app, go to the command line and do apt-get update to get up to date. 
 
 Then get the dependencies:
+
     apt-get install libevent-2.0-5 libavformat56 libpng12-0 libfreetype6 libavresample2
 
 # MySQL for Python
