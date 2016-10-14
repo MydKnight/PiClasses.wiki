@@ -4,7 +4,6 @@ https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=7192
 
 Steps are:
 
-if you want to start a script off when your RPi boots up there are various ways but here is one that is very useful.
 1) make sure your script runs [this is always useful  ;) ]
 2) edit /etc/inittab with your favourite root mode editor [I use sudo vi /etc/inittab YMMV]
 2a) find the line 
