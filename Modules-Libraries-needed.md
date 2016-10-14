@@ -16,6 +16,12 @@ Then get the dependencies:
     sudo apt-get install alsa-utils
     sudo apt-get install mpg321
     sudo apt-get install lame
+If there is an error about Unknown PCM cards.pcm.front then do the following:
+
+Edit the file /usr/share/alsa/alsa.conf:
+
+    sudo nano /usr/share/alsa/alsa.conf
+    change the line “pcm.front cards.pcm.front” to “pcm.front cards.pcm.default”
 
 # Other Modules needed
 USB Auto Mount
