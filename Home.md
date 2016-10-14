@@ -1,1 +1,1 @@
-Welcome to the PiClasses wiki!
+This will be the landing page for the Magic Castle Code Bases. The Pi Classes Code base should be the baseline group of code that drives all specific gags. Additionally [[extra modules | Modules-Libraries-needed]] needed to enable gags will be documented here for future image creation
