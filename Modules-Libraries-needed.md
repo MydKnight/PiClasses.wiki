@@ -13,5 +13,8 @@ Then get the dependencies:
     sudo apt-get install python-mysqldb
 
 # MP3 Player
+    sudo apt-get install alsa-utils
+    sudo apt-get install mpg321
+    sudo apt-get install lame
 
 # Other Modules needed
