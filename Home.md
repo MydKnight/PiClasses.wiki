@@ -3,3 +3,6 @@ This will be the landing page for the Magic Castle Code Bases. The Pi Classes Co
 Setting Wifi up via command line: https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
 
 If the volume on the pi is too low, run alsamixer from a command line and increase the volume fully. 
+
+To see what python programs are running:
+    pgrep -lf python
