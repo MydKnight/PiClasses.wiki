@@ -5,4 +5,10 @@ Setting Wifi up via command line: https://www.raspberrypi.org/documentation/conf
 If the volume on the pi is too low, run alsamixer from a command line and increase the volume fully. 
 
 To see what python programs are running:
+    
     pgrep -lf python
+
+To add a cronjob to ensure the program is restarted if it crashes:
+
+    sudo crontab -e
+    */5 * * * * pgrep -f testing.py || nohup python /home/you/scripts/testing.py
