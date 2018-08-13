@@ -27,3 +27,4 @@ Edit the file /usr/share/alsa/alsa.conf:
 USB Auto Mount
 
     sudo apt-get install usbmount
+    sudo apt-get install python-yaml
